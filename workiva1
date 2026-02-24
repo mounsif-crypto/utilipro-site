@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UtiliPro - Votre Expert Véhicules Utilitaires</title>
+    <style>
+        /* --- CSS (Styles) --- */
+        :root {
+            --primary-color: #ff7b00; /* Orange pro, couleur souvent utilisée dans le BTP/Transport */
+            --dark-color: #333;
+            --light-color: #f4f4f4;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--dark-color);
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        .logo span { color: var(--primary-color); }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 0 15px;
+            font-weight: 500;
+        }
+
+        .btn-cta {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-cta:hover { background: #e66a00; }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1605218427360-36390f8554b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+
+        /* Catalogue */
+        .catalogue { padding: 50px 0; background: var(--light-color); }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .vehicle-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .vehicle-card:hover { transform: translateY(-5px); }
+
+        .vehicle-img {
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .vehicle-info { padding: 20px; }
+        .vehicle-info h3 { margin: 0 0 10px; }
+        .vehicle-info ul { list-style: none; padding: 0; font-size: 0.9rem; color: #555; }
+        .vehicle-info li { margin-bottom: 5px; }
+        .price { color: var(--primary-color); font-weight: bold; font-size: 1.2rem; margin-top: 10px; display: block;}
+
+        /* Services */
+        .services { padding: 50px 0; }
+        .services-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .service-item { flex: 1; min-width: 250px; padding: 20px; }
+        .service-icon { font-size: 2rem; color: var(--primary-color); margin-bottom: 15px; }
+
+        /* Contact Form */
+        .contact-section {
+            background: var(--dark-color);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form select, .contact-form textarea {
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            font-family: inherit;
+        }
+
+        .contact-form button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: #aaa;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* Menu burger à implémenter pour mobile complet */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">Utili<span>Pro</span></div>
+            <nav class="nav-links">
+                <a href="#catalogue">Modèles</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="#contact" class="btn-cta">Demander un devis</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Trouvez l'utilitaire idéal pour votre métier</h1>
+            <p>Vente, reprise et financement de véhicules professionnels.</p>
+            <a href="#catalogue" class="btn-cta">Voir le stock</a>
+        </div>
+    </section>
+
+    <!-- Catalogue -->
+    <section id="catalogue" class="catalogue">
+        <div class="container">
+            <h2 class="section-title">Notre Sélection</h2>
+            <div class="vehicles-grid">
+                <!-- Véhicule 1 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-img">Image Fourgonnette</div>
+                    <div class="vehicle-info">
+                        <h3>Compact L1H1</h3>
+                        <ul>
+                            <li>✔ Diesel Euro 6</li>
+                            <li>✔ Volume : 3m³</li>
+                            <li>✔ PTAC : 2.8T</li>
+                        </ul>
+                        <span class="price">À partir de 25 000 €</span>
+                    </div>
+                </div>
+                <!-- Véhicule 2 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-img">Image Grand Volume</div>
+                    <div class="vehicle-info">
+                        <h3>Grand Volume L4H3</h3>
+                        <ul>
+                            <li>✔ 170 Ch</li>
+                            <li>✔ Volume : 17m³</li>
+                            <li>✔ Hayon arrière</li>
+                        </ul>
+                        <span class="price">À partir de 42 000 €</span>
+                    </div>
+                </div>
+                <!-- Véhicule 3 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-img">Image Benne</div>
+                    <div class="vehicle-info">
+                        <h3>Camion Benne</h3>
+                        <ul>
+                            <li>✔ 3.5 Tonnes</li>
+                            <li>✔ Benne tribenne</li>
+                            <li>✔ Cabine approfondie</li>
+                        </ul>
+                        <span class="price">À partir de 55 000 €</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Nos Services</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon">💰</div>
+                    <h3>Financement</h3>
+                    <p>LOA, LLD ou crédit classique adaptés à votre budget.</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🔄</div>
+                    <h3>Reprise</h3>
+                    <p>Nous rachetons votre ancien utilitaire quelque soit sa marque.</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🔧</div>
+                    <h3>Entretien</h3>
+                    <p>Atelier mécanique et carrosserie sur place.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Devis -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Devis Gratuit & Personnalisé</h2>
+            <p>Remplissez le formulaire ci-dessous, notre équipe vous contacte sous 24h.</p>
+            <form class="contact-form">
+                <input type="text" placeholder="Nom de l'entreprise (ou nom)" required>
+                <input type="tel" placeholder="Téléphone" required>
+                <input type="email" placeholder="Email" required>
+                <select>
+                    <option value="" disabled selected>Type de véhicule recherché</option>
+                    <option value="fourgon">Fourgonnette</option>
+                    <option value="grand_volume">Grand Volume</option>
+                    <option value="benne">Benne / Plateau</option>
+                    <option value="frigo">Fourgon Frigorifique</option>
+                </select>
+                <textarea rows="4" placeholder="Message / Modèle spécifique souhaité"></textarea>
+                <button type="submit">Envoyer ma demande</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 UtiliPro - Tous droits réservés.</p>
+            <p>Adresse : 123 Rue de l'Entreprise, 75000 Paris | Tél : 01 23 45 67 89</p>
+        </div>
+    </footer>
+
+</body>
+</html>
